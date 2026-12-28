@@ -3,6 +3,8 @@ import type { Database } from './index.js';
 import { dots, signIns, users } from './schema.js';
 
 export type DotRow = typeof dots.$inferSelect;
+/** What the server asks of the users' database: AccountStore (Postgres) or FileAccountStore (a file). */
+export type Accounts = Pick<AccountStore, keyof AccountStore>;
 
 /**
  * Users, the Dots each one owns, and their sign-ins. A Dot's id is also its Space's id and names its
@@ -73,7 +75,7 @@ export class AccountStore {
       .where(and(eq(dots.dotId, dotId), eq(dots.userId, userId)));
     return !!row;
   }
-  async ownerOf(dotId: string) {
+  async ownerOf(dotId: string): Promise<string | undefined> {
     const [row] = await this.db
       .select({ userId: dots.userId })
       .from(dots)

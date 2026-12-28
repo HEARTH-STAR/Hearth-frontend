@@ -1,6 +1,6 @@
 import type { MiddlewareHandler } from 'hono';
 import type { HearthEnv } from './auth.js';
-import type { AccountStore } from './db/accounts.js';
+import type { Accounts } from './db/accounts.js';
 import type { WorkspaceStore } from './workspace.js';
 
 /** Paths that name a Dot, a Space or a conversation right after /api. */
@@ -29,7 +29,7 @@ export function homeSpace(workspace: WorkspaceStore, kind: Kind, id: string) {
  */
 export function ownershipGuard(
   workspace: WorkspaceStore,
-  accounts: AccountStore,
+  accounts: Accounts,
 ): MiddlewareHandler<HearthEnv> {
   return async (c, next) => {
     const match = OWNED_PATH.exec(c.req.path);

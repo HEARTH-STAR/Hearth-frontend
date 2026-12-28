@@ -2,7 +2,7 @@ import { originProblem } from './app-origin.js';
 import type { Auth, HearthEnv } from './auth.js';
 import { clerkWebhook } from './clerk-webhook.js';
 import { computerRoutes } from './computer-routes.js';
-import type { AccountStore } from './db/accounts.js';
+import type { Accounts } from './db/accounts.js';
 import { githubRoutes } from './github-routes.js';
 import { ownershipGuard } from './ownership.js';
 import { spaceRoutes } from './space-routes.js';
@@ -17,7 +17,7 @@ import { workspaceRoutes } from './workspace-routes.js';
 export interface AppOptions {
   store: Store;
   platform: Platform;
-  accounts: AccountStore;
+  accounts: Accounts;
   auth: Auth;
   clerk: { publishableKey: string; webhookSecret: string };
   origin?: string | string[];

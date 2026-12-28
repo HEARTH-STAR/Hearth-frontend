@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { folderPath } from '../shared/computer-types.js';
 import type { HearthEnv } from './auth.js';
-import type { AccountStore } from './db/accounts.js';
+import type { Accounts } from './db/accounts.js';
 import { Platform } from './platform.js';
 import { spaceFailure } from './space-service.js';
 import { DEFAULT_INSTRUCTIONS } from './workspace.js';
@@ -28,7 +28,7 @@ const dotSchema = z
  */
 export function workspaceRoutes(
   platform: Platform,
-  accounts: AccountStore,
+  accounts: Accounts,
   /** The username Clerk holds for a user, for one whose webhook has not arrived yet. */
   username: (userId: string) => Promise<string | null>,
 ) {

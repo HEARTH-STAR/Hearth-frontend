@@ -6,7 +6,8 @@ COPY . .
 RUN npm run build
 
 FROM node:24-bookworm-slim AS app
-ENV NODE_ENV=production HOST=0.0.0.0 PORT=4310 DATABASE_PATH=/data/hearth.sqlite
+# Everything Hearth saves is under /data: give it a persistent disk. compose.yml points DATABASE_URL at Postgres.
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=4310 DATABASE_PATH=/data/hearth.sqlite DATABASE_URL=file:/data/accounts.sqlite
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci --omit=dev && mkdir -p /data && chown node:node /data

@@ -1,12 +1,12 @@
 import type { WebhookEvent } from '@clerk/backend';
 import { Hono } from 'hono';
 import { Webhook } from 'svix';
-import type { AccountStore } from './db/accounts.js';
+import type { Accounts } from './db/accounts.js';
 
 export interface ClerkWebhookOptions {
   /** CLERK_WEBHOOK_SECRET (``whsec_…``), from the endpoint's page in the Clerk dashboard. */
   secret: string;
-  accounts: AccountStore;
+  accounts: Accounts;
   /** The username Clerk holds for a user. */
   username: (userId: string) => Promise<string | null>;
   /** Removes each of the user's Dots: its container (through Hearth-backend) and what is kept for it. */
