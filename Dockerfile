@@ -14,6 +14,7 @@ RUN npm ci --omit=dev && mkdir -p /data && chown node:node /data
 COPY --from=build /app/dist ./dist
 # The server applies these at start (src/server/db/index.ts), before it listens.
 COPY --from=build /app/drizzle ./drizzle
-USER node
 EXPOSE 4310
+# Launchpad mounts its disk owned by root: give /data to node, then run as node. compose.yml starts as node.
+ENTRYPOINT ["sh", "-c", "if [ $(id -u) = 0 ] && chown node:node /data; then export HOME=/home/node; exec setpriv --reuid=node --regid=node --init-groups \"$@\"; fi; exec \"$@\"", "--"]
 CMD ["node", "dist/server/server/index.js"]

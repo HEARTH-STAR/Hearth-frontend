@@ -29,6 +29,8 @@ services:
     build:
       context: .
       target: app
+    # cap_drop below leaves root no right to change /data's owner; the volume is node's already.
+    user: node
     depends_on:
       postgres:
         condition: service_healthy

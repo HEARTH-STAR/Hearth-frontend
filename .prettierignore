@@ -3,3 +3,4 @@ dist
 package-lock.json
 RESEARCH.md
 docs/superpowers
+.github/workflows/launchpad-*.yml
