@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "name": "hearth-frontend",
+  "app_id": "c86e01d4-a0fb-419d-a8b0-de046e189ffa",
+  "slug": "hearth-frontend-xo-txqdygc",
+  "url": "https://hearth-frontend-xo-txqdygc.dev.apps.hello-xo.nl",
+  "workflow": "launchpad-hearth-frontend-xo-txqdygc.yml",
+  "repo": {
+    "full_name": "HEARTH-STAR/Hearth-frontend",
+    "remote": "origin",
+    "branch": "main"
+  },
+  "port": 4310,
+  "health_path": null,
+  "size": "xo.medium",
+  "storage": {
+    "path": "/data",
+    "size_gb": 2
+  },
+  "env": [
+    {
+      "name": "HOST",
+      "sensitive": false
+    },
+    {
+      "name": "PORT",
+      "sensitive": false
+    },
+    {
+      "name": "DATABASE_PATH",
+      "sensitive": false
+    },
+    {
+      "name": "OWNER_ID",
+      "sensitive": false
+    },
+    {
+      "name": "DATABASE_URL",
+      "sensitive": true
+    },
+    {
+      "name": "CLERK_PUBLISHABLE_KEY",
+      "sensitive": true
+    },
+    {
+      "name": "CLERK_SECRET_KEY",
+      "sensitive": true
+    },
+    {
+      "name": "CLERK_WEBHOOK_SECRET",
+      "sensitive": true
+    },
+    {
+      "name": "HEARTH_BACKEND_URL",
+      "sensitive": false
+    },
+    {
+      "name": "HEARTH_BACKEND_TOKEN",
+      "sensitive": true
+    },
+    {
+      "name": "COPILOTKIT_TELEMETRY_DISABLED",
+      "sensitive": false
+    }
+  ]
+}
