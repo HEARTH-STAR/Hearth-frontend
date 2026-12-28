@@ -137,7 +137,7 @@ Every variable is documented in `.env.example`. The ones that matter:
 | `HEARTH_SPACE_HOST`         | `127.0.0.1`             | Where to reach Spaces when Hearth-backend gives no host  |
 | `HEARTH_MODEL`              | Hearth-Core's default   | Model for conversations                                  |
 | `HOST`, `PORT`              | `127.0.0.1`, `4310`     | Where this server listens                                |
-| `APP_ORIGIN`                | Vite's in development   | The URLs Hearth is opened at; required beyond loopback   |
+| `APP_ORIGIN`                | Vite's in development   | The URLs Hearth is opened at; unset: the host it is on   |
 | `DATABASE_URL`              | none (required)         | Postgres: users, their Dots, their sign-ins              |
 | `CLERK_PUBLISHABLE_KEY`     | none (required)         | Clerk, API keys                                          |
 | `CLERK_SECRET_KEY`          | none (required)         | Clerk, API keys                                          |

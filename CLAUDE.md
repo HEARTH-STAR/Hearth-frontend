@@ -99,7 +99,7 @@
 ## Security invariants
 
 - `/api` keeps OpenDots' guards: loopback and `APP_ORIGIN` hosts only, exact origins, no cross-site
-  requests, JSON bodies. Every route then needs a Clerk session (`auth.ts`), except Clerk's Svix-signed
+  requests, JSON bodies. Beyond loopback without `APP_ORIGIN`, the origin must be the host the request was sent to. Every route then needs a Clerk session (`auth.ts`), except Clerk's Svix-signed
   webhook (`clerk-webhook.ts`) and `/api/auth/config`. `runtime-scope.ts` allows only `info` and
   `agent/:dotId/run|connect|stop` for a Dot the user owns and a conversation of that Dot.
 - Users and Dot ownership live in Postgres (Drizzle, `src/server/db/`: `users`, `dots`, `sign_ins`, migrations in

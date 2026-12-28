@@ -1,3 +1,8 @@
+/**
+ * Beyond loopback without APP_ORIGIN: a request must come from a page on the host it was sent to. Only
+ * hosts are compared, because HTTPS ends at the proxy in front.
+ */
+export const SAME_HOST = 'same-host';
 export function resolveAppOrigins(
   appOrigin: string | undefined,
   nodeEnv: string | undefined,
@@ -10,6 +15,15 @@ export function resolveAppOrigins(
   return nodeEnv === 'development'
     ? ['http://localhost:5173', 'http://127.0.0.1:5173']
     : undefined;
+}
+/** The origins a Clerk session may have been made on; undefined does not check them. */
+export function sessionOrigins(
+  url: string,
+  origin: string[] | typeof SAME_HOST | undefined,
+) {
+  if (origin !== SAME_HOST) return origin;
+  const { host } = new URL(url);
+  return [`https://${host}`, `http://${host}`];
 }
 /**
  * Why a browser request to ``/api`` is refused (an unknown host, another origin, a cross-site
@@ -25,6 +39,7 @@ export function originProblem(
   origin: string | string[] | undefined,
 ) {
   const requestUrl = new URL(request.url);
+  if (origin === SAME_HOST) origin = sessionOrigins(request.url, origin);
   const origins = origin
     ? Array.isArray(origin)
       ? origin

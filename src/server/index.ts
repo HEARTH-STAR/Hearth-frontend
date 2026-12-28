@@ -4,7 +4,7 @@ import { serveStatic } from '@hono/node-server/serve-static';
 import { dirname, join } from 'node:path';
 import { Store } from './store.js';
 import { createApp } from './app.js';
-import { resolveAppOrigins } from './app-origin.js';
+import { resolveAppOrigins, SAME_HOST } from './app-origin.js';
 import { clerkAuth, clerkFromEnv, clerkFrontendApi } from './auth.js';
 import { configFromEnv } from './config.js';
 import { openAccounts } from './db/index.js';
@@ -16,16 +16,11 @@ const host = process.env.HOST ?? '127.0.0.1';
 const port = Number(process.env.PORT ?? 4310);
 const config = configFromEnv(process.env);
 const clerk = clerkFromEnv(process.env);
-const origin = resolveAppOrigins(process.env.APP_ORIGIN, process.env.NODE_ENV);
-// Requests are only accepted for loopback and APP_ORIGIN's hosts (app-origin.ts).
-// A host such as Launchpad only gives the URL with the first deploy, so the pages are served without it
-// and /api stays closed until APP_ORIGIN is set.
-const needsOrigin =
-  !['127.0.0.1', '::1', 'localhost'].includes(host) && !origin;
-if (needsOrigin)
-  console.warn(
-    'APP_ORIGIN is not set: /api is closed. Set it to the URL people open Hearth at, e.g. https://hearth.example.com.',
-  );
+// Requests are only accepted for loopback and APP_ORIGIN's hosts. A host such as Launchpad only gives
+// the URL with the first deploy; without APP_ORIGIN a request must come from the host it was sent to.
+const origin =
+  resolveAppOrigins(process.env.APP_ORIGIN, process.env.NODE_ENV) ??
+  (['127.0.0.1', '::1', 'localhost'].includes(host) ? undefined : SAME_HOST);
 const databaseUrl = process.env.DATABASE_URL?.trim();
 if (!databaseUrl)
   throw new Error(
@@ -72,14 +67,7 @@ app.get('/api/*', (c) => c.json({ error: 'Not found.' }, 404));
 app.get('/welcome', (c) => c.redirect('/welcome/', 301));
 app.use('/*', serveStatic({ root: './dist/client' }));
 app.get('*', serveStatic({ path: './dist/client/index.html' }));
-const fetch: typeof app.fetch = (request, env, context) =>
-  needsOrigin && /^\/api(\/|$)/i.test(new URL(request.url).pathname)
-    ? Response.json(
-        { error: 'Set APP_ORIGIN to the address people open Hearth at.' },
-        { status: 503 },
-      )
-    : app.fetch(request, env, context);
-const server = serve({ fetch, hostname: host, port }, (info) => {
+const server = serve({ fetch: app.fetch, hostname: host, port }, (info) => {
   console.log(`Hearth listening on http://${host}:${info.port}`);
   console.log(`  Hearth-backend: ${config.backendUrl}`);
   console.log(`  Space template: ${config.containerTemplate}`);

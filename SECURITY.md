@@ -6,7 +6,8 @@ Hearth-frontend is a single-owner web app under development, not a hosted servic
 
 - Every `/api` route needs a Clerk session, except Clerk's webhook (verified with its Svix signature) and
   `/api/auth/config` (the publishable key). Each user reaches only the Dots they own; any other Dot answers 404.
-  Hearth stores no passwords: Clerk keeps them. Listening beyond loopback requires `APP_ORIGIN`; put HTTPS in
+  Hearth stores no passwords: Clerk keeps them. Beyond loopback, set `APP_ORIGIN` to accept requests at
+  that address only; without it, only pages on the host a request was sent to may call `/api`. Put HTTPS in
   front of a remote deployment.
 - The browser reaches only this server. Hearth-Core and Hearth-backend credentials and addresses stay on the
   server.

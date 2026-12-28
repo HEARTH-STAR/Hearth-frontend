@@ -1,4 +1,5 @@
 import { createClerkClient } from '@clerk/backend';
+import { sessionOrigins, type SAME_HOST } from './app-origin.js';
 
 /** Hono variables every ``/api`` handler past the session check can read. */
 export type HearthEnv = { Variables: { userId: string } };
@@ -50,12 +51,12 @@ export function clerkFrontendApi(publishableKey: string) {
 
 /**
  * Sessions checked by Clerk: the browser sends its session token as ``Authorization: Bearer`` (or
- * the ``__session`` cookie). ``authorizedParties`` are the app's origins, so a token minted for
- * another site is refused.
+ * the ``__session`` cookie). ``origin`` is where Hearth is opened (app-origin.ts), so a token minted
+ * for another site is refused.
  */
 export function clerkAuth(
   config: ClerkConfig,
-  authorizedParties?: string[],
+  origin?: string[] | typeof SAME_HOST,
 ): Auth {
   const clerk = createClerkClient({
     secretKey: config.secretKey,
@@ -63,6 +64,7 @@ export function clerkAuth(
   });
   return {
     async authenticate(request) {
+      const authorizedParties = sessionOrigins(request.url, origin);
       const state = await clerk.authenticateRequest(request, {
         ...(authorizedParties ? { authorizedParties } : {}),
       });
